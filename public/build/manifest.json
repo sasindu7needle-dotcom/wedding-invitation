@@ -1,53 +1,53 @@
 {
-  "_AdminLayout-uH6ptClV.js": {
-    "file": "assets/AdminLayout-uH6ptClV.js",
+  "_AdminLayout-C9Lf88ko.js": {
+    "file": "assets/AdminLayout-C9Lf88ko.js",
     "name": "AdminLayout",
     "imports": [
       "resources/js/app.jsx",
-      "_arrow-up-right-CUjiIiYl.js"
+      "_arrow-up-right-C6T6OFrh.js"
     ]
   },
-  "_CopyLink-73TUW-6g.js": {
-    "file": "assets/CopyLink-73TUW-6g.js",
+  "_CopyLink-DZqCoQOS.js": {
+    "file": "assets/CopyLink-DZqCoQOS.js",
     "name": "CopyLink",
     "imports": [
       "resources/js/app.jsx",
-      "_arrow-up-right-CUjiIiYl.js"
+      "_arrow-up-right-C6T6OFrh.js"
     ]
   },
-  "_FloralDecoration-BfyeP0ck.js": {
-    "file": "assets/FloralDecoration-BfyeP0ck.js",
+  "_FloralDecoration-Ytz6x5Cm.js": {
+    "file": "assets/FloralDecoration-Ytz6x5Cm.js",
     "name": "FloralDecoration",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_WhatsAppIcon-DIh_anPL.js": {
-    "file": "assets/WhatsAppIcon-DIh_anPL.js",
+  "_WhatsAppIcon-8WGY1g1U.js": {
+    "file": "assets/WhatsAppIcon-8WGY1g1U.js",
     "name": "WhatsAppIcon",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_arrow-left-ByrMW15k.js": {
-    "file": "assets/arrow-left-ByrMW15k.js",
+  "_arrow-left-BZLP4TwZ.js": {
+    "file": "assets/arrow-left-BZLP4TwZ.js",
     "name": "arrow-left",
     "imports": [
-      "_arrow-up-right-CUjiIiYl.js"
+      "_arrow-up-right-C6T6OFrh.js"
     ]
   },
-  "_arrow-up-right-CUjiIiYl.js": {
-    "file": "assets/arrow-up-right-CUjiIiYl.js",
+  "_arrow-up-right-C6T6OFrh.js": {
+    "file": "assets/arrow-up-right-C6T6OFrh.js",
     "name": "arrow-up-right",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_pencil-BlJc-nXS.js": {
-    "file": "assets/pencil-BlJc-nXS.js",
+  "_pencil-B_kS1_tq.js": {
+    "file": "assets/pencil-B_kS1_tq.js",
     "name": "pencil",
     "imports": [
-      "_arrow-up-right-CUjiIiYl.js"
+      "_arrow-up-right-C6T6OFrh.js"
     ]
   },
   "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-400-italic.woff": {
@@ -323,104 +323,104 @@
     "src": "node_modules/@fontsource/inter/files/inter-vietnamese-500-normal.woff2"
   },
   "resources/js/Pages/Admin/Form.jsx": {
-    "file": "assets/Form-DVx_yL0s.js",
+    "file": "assets/Form-oTkc2ZAR.js",
     "name": "Form",
     "src": "resources/js/Pages/Admin/Form.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_arrow-up-right-CUjiIiYl.js",
-      "_AdminLayout-uH6ptClV.js",
-      "_arrow-left-ByrMW15k.js"
+      "_arrow-up-right-C6T6OFrh.js",
+      "_AdminLayout-C9Lf88ko.js",
+      "_arrow-left-BZLP4TwZ.js"
     ]
   },
   "resources/js/Pages/Admin/Index.jsx": {
-    "file": "assets/Index-BcchE-6p.js",
+    "file": "assets/Index-C4BZrJFo.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_arrow-up-right-CUjiIiYl.js",
-      "_AdminLayout-uH6ptClV.js",
-      "_CopyLink-73TUW-6g.js",
-      "_pencil-BlJc-nXS.js",
-      "_WhatsAppIcon-DIh_anPL.js"
+      "_arrow-up-right-C6T6OFrh.js",
+      "_AdminLayout-C9Lf88ko.js",
+      "_CopyLink-DZqCoQOS.js",
+      "_pencil-B_kS1_tq.js",
+      "_WhatsAppIcon-8WGY1g1U.js"
     ]
   },
   "resources/js/Pages/Admin/Message.jsx": {
-    "file": "assets/Message-C9s0iyQj.js",
+    "file": "assets/Message-BVGWAeM2.js",
     "name": "Message",
     "src": "resources/js/Pages/Admin/Message.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_arrow-up-right-CUjiIiYl.js",
-      "_AdminLayout-uH6ptClV.js",
-      "_WhatsAppIcon-DIh_anPL.js"
+      "_arrow-up-right-C6T6OFrh.js",
+      "_AdminLayout-C9Lf88ko.js",
+      "_WhatsAppIcon-8WGY1g1U.js"
     ]
   },
   "resources/js/Pages/Admin/Show.jsx": {
-    "file": "assets/Show-9uI2EOGf.js",
+    "file": "assets/Show-CNubqMYo.js",
     "name": "Show",
     "src": "resources/js/Pages/Admin/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_arrow-up-right-CUjiIiYl.js",
-      "_AdminLayout-uH6ptClV.js",
-      "_arrow-left-ByrMW15k.js",
-      "_CopyLink-73TUW-6g.js",
-      "_WhatsAppIcon-DIh_anPL.js"
+      "_arrow-up-right-C6T6OFrh.js",
+      "_AdminLayout-C9Lf88ko.js",
+      "_arrow-left-BZLP4TwZ.js",
+      "_CopyLink-DZqCoQOS.js",
+      "_WhatsAppIcon-8WGY1g1U.js"
     ]
   },
   "resources/js/Pages/Admin/Tables.jsx": {
-    "file": "assets/Tables-DGub_Q1K.js",
+    "file": "assets/Tables-RaJyYgP8.js",
     "name": "Tables",
     "src": "resources/js/Pages/Admin/Tables.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_arrow-up-right-CUjiIiYl.js",
-      "_AdminLayout-uH6ptClV.js",
-      "_pencil-BlJc-nXS.js"
+      "_arrow-up-right-C6T6OFrh.js",
+      "_AdminLayout-C9Lf88ko.js",
+      "_pencil-B_kS1_tq.js"
     ]
   },
   "resources/js/Pages/Auth/Login.jsx": {
-    "file": "assets/Login-DQSm3KuZ.js",
+    "file": "assets/Login-GnI0ITbA.js",
     "name": "Login",
     "src": "resources/js/Pages/Auth/Login.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_FloralDecoration-BfyeP0ck.js",
+      "_FloralDecoration-Ytz6x5Cm.js",
       "resources/js/app.jsx",
-      "_arrow-up-right-CUjiIiYl.js"
+      "_arrow-up-right-C6T6OFrh.js"
     ]
   },
   "resources/js/Pages/Invitation/Show.jsx": {
-    "file": "assets/Show-Dgrw0BuT.js",
+    "file": "assets/Show-BBaFxGyk.js",
     "name": "Show",
     "src": "resources/js/Pages/Invitation/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_FloralDecoration-BfyeP0ck.js",
+      "_FloralDecoration-Ytz6x5Cm.js",
       "resources/js/app.jsx",
-      "_arrow-up-right-CUjiIiYl.js",
-      "_arrow-left-ByrMW15k.js"
+      "_arrow-up-right-C6T6OFrh.js",
+      "_arrow-left-BZLP4TwZ.js"
     ]
   },
   "resources/js/Pages/Invitation/Unavailable.jsx": {
-    "file": "assets/Unavailable-DF7Tohu1.js",
+    "file": "assets/Unavailable-BqTTYpjJ.js",
     "name": "Unavailable",
     "src": "resources/js/Pages/Invitation/Unavailable.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_FloralDecoration-BfyeP0ck.js",
+      "_FloralDecoration-Ytz6x5Cm.js",
       "resources/js/app.jsx"
     ]
   },
   "resources/js/app.jsx": {
-    "file": "assets/app-C8QwMqbO.js",
+    "file": "assets/app-YqfzbTlU.js",
     "name": "app",
     "src": "resources/js/app.jsx",
     "isEntry": true,
@@ -435,7 +435,7 @@
       "resources/js/Pages/Invitation/Unavailable.jsx"
     ],
     "css": [
-      "assets/app-B7_qBXAG.css"
+      "assets/app-M9NV_29G.css"
     ],
     "assets": [
       "assets/cormorant-garamond-cyrillic-ext-400-normal-W3Dto7M0.woff2",
