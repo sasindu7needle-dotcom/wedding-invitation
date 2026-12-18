@@ -1,6 +1,13 @@
 import { Link, useForm, usePage } from "@inertiajs/react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { Fragment } from "react";
 import AdminLayout from "../../Components/AdminLayout";
+
+const sides = [
+    ["bride", "Bride’s side"],
+    ["groom", "Groom’s side"],
+];
+
 export default function Form({
     invitee,
     tables = {},
@@ -19,6 +26,7 @@ export default function Form({
         phone: localPhone(invitee?.phone),
         seats: invitee?.seats ?? 1,
         table_number: invitee?.table_number ?? "",
+        side: invitee?.side ?? "",
     });
     const selectedTable = Number(form.data.table_number);
     const seatsTakenAtSelectedTable =
@@ -72,7 +80,8 @@ export default function Form({
                         ["seats", "Number of seats", "number", "1"],
                         ["table_number", "Table number", "number", "Optional"],
                     ].map(([key, label, type, placeholder]) => (
-                        <div className="field" key={key}>
+                        <Fragment key={key}>
+                        <div className="field">
                             <label htmlFor={key}>
                                 {label}{" "}
                                 {["name", "seats"].includes(key) ? (
@@ -148,6 +157,45 @@ export default function Form({
                                 </p>
                             )}
                         </div>
+                        {key === "name" && (
+                            <fieldset
+                                className="field side-field"
+                                aria-describedby={
+                                    form.errors.side ? "side-error" : "side-hint"
+                                }
+                            >
+                                <legend>
+                                    Guest of <span aria-hidden="true">*</span>
+                                </legend>
+                                <p id="side-hint" className="field-hint side-hint">
+                                    Only you see this. It helps plan the
+                                    seating.
+                                </p>
+                                <div className="side-options">
+                                    {sides.map(([value, sideLabel]) => (
+                                        <label key={value} className="side-option">
+                                            <input
+                                                type="radio"
+                                                name="side"
+                                                value={value}
+                                                checked={form.data.side === value}
+                                                onChange={() =>
+                                                    form.setData("side", value)
+                                                }
+                                                required
+                                            />
+                                            <span>{sideLabel}</span>
+                                        </label>
+                                    ))}
+                                </div>
+                                {form.errors.side && (
+                                    <p id="side-error" className="error">
+                                        {form.errors.side}
+                                    </p>
+                                )}
+                            </fieldset>
+                        )}
+                        </Fragment>
                     ))}
                     <datalist id="table-numbers">
                         {Object.entries(tables).map(([table, taken]) => (

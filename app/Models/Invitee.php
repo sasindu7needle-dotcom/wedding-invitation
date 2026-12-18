@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\GuestSide;
 use Illuminate\Database\Eloquent\Model;
 
 class Invitee extends Model
@@ -11,11 +12,11 @@ class Invitee extends Model
      */
     public const TABLE_CAPACITY = 10;
 
-    protected $fillable = ['name', 'email', 'phone', 'seats', 'table_number'];
+    protected $fillable = ['name', 'email', 'phone', 'seats', 'table_number', 'side'];
 
     protected function casts(): array
     {
-        return ['is_active' => 'boolean', 'visited_at' => 'datetime', 'visit_count' => 'integer', 'seats' => 'integer', 'table_number' => 'integer', 'attending' => 'boolean', 'responded_at' => 'datetime'];
+        return ['is_active' => 'boolean', 'visited_at' => 'datetime', 'visit_count' => 'integer', 'seats' => 'integer', 'table_number' => 'integer', 'side' => GuestSide::class, 'attending' => 'boolean', 'responded_at' => 'datetime'];
     }
 
     public function getRouteKeyName(): string

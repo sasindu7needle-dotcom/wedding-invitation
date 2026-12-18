@@ -65,6 +65,14 @@ export default function Show({ invitee }) {
                         <dd>{invitee.seats}</dd>
                     </div>
                     <div>
+                        <dt>Guest of</dt>
+                        <dd>
+                            {{ bride: "Bride’s side", groom: "Groom’s side" }[
+                                invitee.side
+                            ] ?? "Not set"}
+                        </dd>
+                    </div>
+                    <div>
                         <dt>Table</dt>
                         <dd>{invitee.table_number ?? "Not assigned"}</dd>
                     </div>

@@ -10,6 +10,17 @@ const rsvpStatus = (guest) =>
           ? "joining"
           : "declined";
 
+const sideLabel = {
+    bride: "Bride’s side",
+    groom: "Groom’s side",
+};
+
+const tableSideLabel = {
+    bride: "Bride",
+    groom: "Groom",
+    both: "Both sides",
+};
+
 const rsvpLabel = {
     joining: "Joining",
     awaiting: "Awaiting RSVP",
@@ -55,6 +66,7 @@ function RoundTable({
     isNew,
     onClick,
 }) {
+    const [hoveredSeat, setHoveredSeat] = useState(null);
     const isCurrentTable = placing?.table_number === table.number;
     const fits =
         !!placing && !isCurrentTable && table.taken + placing.seats <= capacity;
@@ -77,7 +89,10 @@ function RoundTable({
             : isCurrentTable
               ? `${placing.name} is already at table ${table.number}`
               : `Table ${table.number} has no room for ${placing.name}`
-        : `Table ${table.number}, ${table.taken} of ${capacity} seats taken`;
+        : `Table ${table.number}, ${table.taken} of ${capacity} seats taken${table.side ? `, ${tableSideLabel[table.side].toLowerCase()}` : ""}`;
+    const hovered = hoveredSeat === null ? null : seats[hoveredSeat];
+    const hoveredGuest =
+        hovered && hovered !== "preview" ? hovered : null;
 
     return (
         <button
@@ -87,9 +102,12 @@ function RoundTable({
             disabled={!!placing && !fits}
             aria-pressed={placing ? undefined : selected}
             aria-label={label}
-            title={label}
+            title={hoveredGuest ? undefined : label}
         >
-            <span className="hall-table-ring">
+            <span
+                className="hall-table-ring"
+                onMouseLeave={() => setHoveredSeat(null)}
+            >
                 {seats.map((seat, index) => (
                     <span
                         key={index}
@@ -97,12 +115,31 @@ function RoundTable({
                         style={{
                             "--angle": `${(360 / seats.length) * index - 90}deg`,
                         }}
+                        onMouseEnter={() => setHoveredSeat(index)}
+                        onMouseLeave={() => setHoveredSeat(null)}
                     />
                 ))}
                 <span className="hall-table-top">
                     <small>{isNew ? "New table" : "Table"}</small>
                     <strong>{table.number}</strong>
+                    {table.side && (
+                        <span className={`hall-table-side ${table.side}`}>
+                            {tableSideLabel[table.side]}
+                        </span>
+                    )}
                 </span>
+                {hoveredGuest && (
+                    <span
+                        className={`hall-seat-tip ${hoveredGuest.side ?? "unset"}`}
+                        style={{
+                            "--angle": `${(360 / seats.length) * hoveredSeat - 90}deg`,
+                        }}
+                        aria-hidden="true"
+                    >
+                        <strong>{hoveredGuest.name}</strong>
+                        {sideLabel[hoveredGuest.side] ?? "Side not set"}
+                    </span>
+                )}
             </span>
             <span className={`hall-table-count${over ? " over" : ""}`}>
                 {placing && isCurrentTable
@@ -134,6 +171,7 @@ function GuestRow({ guest, placing, onPlace, onRemove, onHover, disabled }) {
                 <p>
                     {guest.seats} {guest.seats === 1 ? "seat" : "seats"} ·{" "}
                     {rsvpLabel[status]}
+                    {guest.side && ` · ${sideLabel[guest.side]}`}
                     {!guest.is_active && " · Inactive"}
                 </p>
             </div>

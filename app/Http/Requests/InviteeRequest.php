@@ -2,10 +2,12 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\GuestSide;
 use App\Models\Invitee;
 use App\Rules\TableHasRoom;
 use App\Services\WhatsAppMessage;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class InviteeRequest extends FormRequest
 {
@@ -29,7 +31,7 @@ class InviteeRequest extends FormRequest
      */
     public function messages(): array
     {
-        return ['phone.regex' => 'Enter a valid mobile number, e.g. 0771234567.'];
+        return ['phone.regex' => 'Enter a valid mobile number, e.g. 0771234567.', 'side.required' => 'Choose whether this guest is from the bride’s or the groom’s side.'];
     }
 
     public function rules(): array
@@ -42,6 +44,8 @@ class InviteeRequest extends FormRequest
             'email' => ['nullable', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'regex:/^\+\d{10,15}$/'],
             'seats' => ['sometimes', 'required', 'integer', 'min:1', 'max:20'],
+            // New guests must have a side; edits that leave it out keep the current one.
+            'side' => [...($invitee instanceof Invitee ? ['sometimes'] : []), 'required', Rule::enum(GuestSide::class)],
             'table_number' => ['nullable', 'integer', 'min:1', 'max:999', new TableHasRoom($seats, $invitee instanceof Invitee ? $invitee->id : null)],
         ];
     }

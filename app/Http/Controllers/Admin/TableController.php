@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\GuestSide;
 use App\Http\Controllers\Controller;
 use App\Models\Invitee;
 use Illuminate\Support\Collection;
@@ -15,13 +16,14 @@ class TableController extends Controller
      */
     public function __invoke(): Response
     {
-        $invitees = Invitee::query()->orderBy('name')->get(['id', 'name', 'token', 'seats', 'table_number', 'attending', 'is_active']);
+        $invitees = Invitee::query()->orderBy('name')->get(['id', 'name', 'token', 'seats', 'table_number', 'side', 'attending', 'is_active']);
         $seated = $invitees->whereNotNull('table_number')->groupBy('table_number');
         $lastTable = (int) $seated->keys()->max();
 
         $tables = collect(range(1, max($lastTable, 1)))->map(fn (int $number) => [
             'number' => $number,
             'taken' => (int) $seated->get($number, collect())->sum('seats'),
+            'side' => $this->tableSide($seated->get($number, collect())),
             'guests' => $this->presentGuests($seated->get($number, collect())),
         ])->all();
 
@@ -33,8 +35,24 @@ class TableController extends Controller
     }
 
     /**
+     * Whose guests sit at a table: one side, "both" when mixed, or null when no seated guest has a side.
+     *
      * @param  Collection<int, Invitee>  $guests
-     * @return array<int, array{id: int, name: string, seats: int, attending: ?bool, is_active: bool, show_url: string, edit_url: string, table_url: string}>
+     */
+    private function tableSide(Collection $guests): ?string
+    {
+        $sides = $guests->pluck('side')->filter()->unique(fn (GuestSide $side) => $side->value);
+
+        return match ($sides->count()) {
+            0 => null,
+            1 => $sides->first()->value,
+            default => 'both',
+        };
+    }
+
+    /**
+     * @param  Collection<int, Invitee>  $guests
+     * @return array<int, array{id: int, name: string, seats: int, side: ?string, attending: ?bool, is_active: bool, show_url: string, edit_url: string, table_url: string}>
      */
     private function presentGuests(Collection $guests): array
     {
@@ -42,6 +60,7 @@ class TableController extends Controller
             'id' => $guest->id,
             'name' => $guest->name,
             'seats' => $guest->seats,
+            'side' => $guest->side?->value,
             'attending' => $guest->attending,
             'is_active' => $guest->is_active,
             'show_url' => route('admin.invitees.show', $guest),

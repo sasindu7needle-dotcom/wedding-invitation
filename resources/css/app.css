@@ -3838,6 +3838,106 @@ h2 {
 .hall-table.empty .hall-table-top strong {
     color: #a69c8b;
 }
+
+/* Guest side (bride / groom): admin-only seating cue */
+.hall-table-side {
+    margin-top: 4px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    font-size: 7px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #fffdf9;
+    background: var(--side, #8a8275);
+}
+.hall-table-side.bride,
+.hall-seat-tip.bride {
+    --side: #a86b78;
+}
+.hall-table-side.groom,
+.hall-seat-tip.groom {
+    --side: #56708a;
+}
+.hall-table-side.both {
+    background: linear-gradient(90deg, #a86b78 50%, #56708a 50%);
+}
+.hall-seat-tip {
+    position: absolute;
+    z-index: 5;
+    left: calc(50% + cos(var(--angle)) * 54px);
+    top: calc(50% + sin(var(--angle)) * 54px - 12px);
+    transform: translate(-50%, -100%);
+    display: grid;
+    gap: 2px;
+    max-width: 180px;
+    padding: 6px 10px;
+    border-left: 3px solid var(--side, #b5ab9b);
+    border-radius: 6px;
+    background: #352c26;
+    color: #f4efe4;
+    font-size: 10px;
+    line-height: 1.3;
+    text-align: left;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 6px 18px rgb(53 44 38 / 0.2);
+}
+.hall-seat-tip strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 600;
+}
+.side-field {
+    border: 0;
+    padding: 0;
+}
+.side-field legend {
+    font-size: 11px;
+    margin-bottom: 6px;
+}
+.field-hint.side-hint {
+    margin: 0 0 10px;
+}
+.side-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.side-field .side-option {
+    position: relative;
+    margin: 0;
+    cursor: pointer;
+}
+.field .side-option input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.side-option span {
+    display: grid;
+    place-items: center;
+    min-height: 48px;
+    border: 1px solid #d6cdbd;
+    background: #fffdf9;
+    font-size: 12px;
+    transition:
+        border-color 0.2s,
+        background 0.2s;
+}
+.side-option input:checked + span {
+    border-color: #352c26;
+    background: #f4efe4;
+    font-weight: 600;
+}
+.side-option input:focus-visible + span {
+    outline: 2px solid #716548;
+    outline-offset: 2px;
+}
 .hall-table-count {
     font-size: 10px;
     color: #766d60;

@@ -41,7 +41,7 @@ class InvitationService
     public function present(Invitee $invitee): array
     {
         $data = $invitee->only(['name', 'email', 'phone', 'seats', 'table_number', 'attending', 'rsvp_message', 'token', 'is_active', 'visit_count']);
-        $data += ['status' => $invitee->status, 'visited_at' => $invitee->visited_at?->toIso8601String(), 'responded_at' => $invitee->responded_at?->toIso8601String(), 'created_at' => $invitee->created_at->toIso8601String(), 'url' => route('invitation.show', $invitee->token), 'whatsapp_url' => $this->whatsApp->url($invitee)];
+        $data += ['side' => $invitee->side?->value, 'status' => $invitee->status, 'visited_at' => $invitee->visited_at?->toIso8601String(), 'responded_at' => $invitee->responded_at?->toIso8601String(), 'created_at' => $invitee->created_at->toIso8601String(), 'url' => route('invitation.show', $invitee->token), 'whatsapp_url' => $this->whatsApp->url($invitee)];
         foreach (['edit', 'show', 'update', 'toggle', 'regenerate'] as $action) {
             $data[$action.'_url'] = route('admin.invitees.'.$action, $invitee);
         }

@@ -48,14 +48,16 @@ class InvitationTest extends TestCase
 
     public function test_admin_creates_validated_unique_secure_links(): void
     {
-        $this->actingAs($this->admin())->post(route('admin.invitees.store'), ['name' => 'First guest', 'is_active' => false, 'token' => 'predictable'])->assertRedirect();
-        $this->post(route('admin.invitees.store'), ['name' => 'Second guest'])->assertRedirect();
+        $this->actingAs($this->admin())->post(route('admin.invitees.store'), ['name' => 'First guest', 'side' => 'bride', 'is_active' => false, 'token' => 'predictable'])->assertRedirect();
+        $this->post(route('admin.invitees.store'), ['name' => 'Second guest', 'side' => 'groom'])->assertRedirect();
         $guests = Invitee::all();
         $this->assertCount(2, $guests);
         $this->assertNotEquals($guests[0]->token, $guests[1]->token);
         $this->assertMatchesRegularExpression('/^[A-Za-z0-9]{48}$/', $guests[0]->token);
         $this->assertTrue($guests[0]->is_active);
-        $this->post(route('admin.invitees.store'), ['name' => '', 'email' => 'invalid'])->assertSessionHasErrors(['name', 'email']);
+        $this->post(route('admin.invitees.store'), ['name' => '', 'email' => 'invalid'])->assertSessionHasErrors(['name', 'email', 'side']);
+        $this->post(route('admin.invitees.store'), ['name' => 'Third guest', 'side' => 'cousin'])->assertSessionHasErrors('side');
+        $this->assertSame('bride', $guests[0]->side->value);
     }
 
     public function test_each_link_shows_only_its_guests_public_information(): void
@@ -167,9 +169,9 @@ class InvitationTest extends TestCase
 
     public function test_a_table_cannot_seat_more_than_ten_guests(): void
     {
-        $this->actingAs($this->admin())->post(route('admin.invitees.store'), ['name' => 'Family A', 'seats' => 6, 'table_number' => 3])->assertSessionHasNoErrors();
-        $this->post(route('admin.invitees.store'), ['name' => 'Family B', 'seats' => 4, 'table_number' => 3])->assertSessionHasNoErrors();
-        $this->post(route('admin.invitees.store'), ['name' => 'Family C', 'seats' => 1, 'table_number' => 3])->assertSessionHasErrors('table_number');
+        $this->actingAs($this->admin())->post(route('admin.invitees.store'), ['name' => 'Family A', 'side' => 'bride', 'seats' => 6, 'table_number' => 3])->assertSessionHasNoErrors();
+        $this->post(route('admin.invitees.store'), ['name' => 'Family B', 'side' => 'groom', 'seats' => 4, 'table_number' => 3])->assertSessionHasNoErrors();
+        $this->post(route('admin.invitees.store'), ['name' => 'Family C', 'side' => 'groom', 'seats' => 1, 'table_number' => 3])->assertSessionHasErrors('table_number');
         $this->assertSame(10, Invitee::seatsTakenAtTable(3));
 
         $familyA = Invitee::where('name', 'Family A')->first();
@@ -199,6 +201,32 @@ class InvitationTest extends TestCase
                 ->missing('tables.2.guests.0.token')
                 ->has('unassigned', 1)
                 ->where('unassigned.0.name', 'Family C'));
+    }
+
+    public function test_seating_plan_shows_whose_guests_sit_at_each_table(): void
+    {
+        $service = app(InvitationService::class);
+        $service->create(['name' => 'Bride Aunt', 'side' => 'bride', 'seats' => 2, 'table_number' => 1]);
+        $service->create(['name' => 'Groom Uncle', 'side' => 'groom', 'seats' => 2, 'table_number' => 2]);
+        $service->create(['name' => 'Bride Friend', 'side' => 'bride', 'seats' => 2, 'table_number' => 3]);
+        $service->create(['name' => 'Groom Friend', 'side' => 'groom', 'seats' => 2, 'table_number' => 3]);
+        $service->create(['name' => 'Old Guest', 'seats' => 2, 'table_number' => 4]);
+
+        $this->actingAs($this->admin())->get(route('admin.tables.index'))->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('Admin/Tables')
+                ->where('tables.0.side', 'bride')
+                ->where('tables.0.guests.0.side', 'bride')
+                ->where('tables.1.side', 'groom')
+                ->where('tables.2.side', 'both')
+                ->where('tables.3.side', null));
+    }
+
+    public function test_guest_side_is_never_shown_on_the_invitation(): void
+    {
+        $invitee = app(InvitationService::class)->create(['name' => 'Bride Aunt', 'side' => 'bride']);
+
+        $this->get(route('invitation.show', $invitee->token))->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('Invitation/Show')->missing('guest.side'));
     }
 
     public function test_admin_seats_moves_and_unseats_a_guest_from_the_seating_plan(): void
