@@ -19,7 +19,8 @@ export default function BackgroundMusic({ ref, src, visible }) {
         const startedAt = performance.now();
         element.volume = 0;
         const step = (now) => {
-            const progress = Math.min(1, (now - startedAt) / FADE_IN_MS);
+            const elapsed = Math.max(0, now - startedAt);
+            const progress = Math.min(1, elapsed / FADE_IN_MS);
             element.volume = TARGET_VOLUME * progress;
             if (progress < 1 && !element.paused) {
                 requestAnimationFrame(step);
