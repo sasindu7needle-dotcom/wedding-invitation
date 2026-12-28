@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\GuestSide;
 use App\Models\Invitee;
 use App\Models\Setting;
 
@@ -12,7 +13,7 @@ class WhatsAppMessage
      *
      * @var array<int, string>
      */
-    public const PLACEHOLDERS = ['{name}', '{link}', '{seats}', '{table}'];
+    public const PLACEHOLDERS = ['{name}', '{couple}', '{link}', '{seats}', '{table}'];
 
     private ?string $template = null;
 
@@ -38,9 +39,15 @@ class WhatsAppMessage
 
     public function defaultTemplate(): string
     {
-        $couple = config('wedding.bride').' & '.config('wedding.groom');
+        return "Dear {name},\n\nWith great joy, {couple} invite you to celebrate our wedding.\n\nPlease open your personal invitation and let us know if you can join us:\n{link}\n\nWith love,\n{couple}";
+    }
 
-        return "Dear {name},\n\nWith great joy, {$couple} invite you to celebrate our wedding.\n\nPlease open your personal invitation and let us know if you can join us:\n{link}\n\nWith love,\n{$couple}";
+    /**
+     * The couple's names with the guest's own side first.
+     */
+    public function couple(?GuestSide $side = null): string
+    {
+        return implode(' & ', array_map(fn (GuestSide $person) => config('wedding.'.$person->value), GuestSide::coupleOrder($side)));
     }
 
     /**
@@ -50,6 +57,7 @@ class WhatsAppMessage
     {
         return strtr($this->template(), [
             '{name}' => $invitee->name,
+            '{couple}' => $this->couple($invitee->side),
             '{link}' => route('invitation.show', $invitee->token),
             '{seats}' => (string) $invitee->seats,
             '{table}' => $invitee->table_number ? (string) $invitee->table_number : 'to be confirmed',

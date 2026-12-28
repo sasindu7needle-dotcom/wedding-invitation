@@ -21,7 +21,7 @@ class MessageSettingsController extends Controller
             'country_code' => $this->whatsApp->countryCode(),
             'placeholders' => WhatsAppMessage::PLACEHOLDERS,
             'update_url' => route('admin.message.update'),
-            'sample' => ['name' => 'Mr. & Mrs. Fernando', 'link' => route('invitation.show', str_repeat('x', 12)), 'seats' => 2, 'table' => 4],
+            'sample' => ['name' => 'Mr. & Mrs. Fernando', 'couple' => $this->whatsApp->couple(), 'link' => route('invitation.show', str_repeat('x', 12)), 'seats' => 2, 'table' => 4],
         ]);
     }
 

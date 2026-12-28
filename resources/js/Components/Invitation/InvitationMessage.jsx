@@ -26,6 +26,20 @@ function CouplePhoto({ src, alt }) {
     );
 }
 
+function CouplePerson({ person }) {
+    const isBride = person.role === "bride";
+
+    return (
+        <div className="couple-person">
+            <p className="eyebrow">{isBride ? "The bride" : "The groom"}</p>
+            <p className="couple-person-name">{person.full_name}</p>
+            <p className="couple-person-parents">
+                {isBride ? "daughter" : "son"} of {person.parents_title}
+            </p>
+        </div>
+    );
+}
+
 export default function InvitationMessage({ wedding, guest, sectionRef }) {
     return (
         <section
@@ -38,7 +52,7 @@ export default function InvitationMessage({ wedding, guest, sectionRef }) {
                 <Reveal>
                     <CouplePhoto
                         src={wedding.couple_photo}
-                        alt={`${wedding.bride} and ${wedding.groom} holding hands`}
+                        alt={`${wedding.couple[0].name} and ${wedding.couple[1].name} holding hands`}
                     />
                 </Reveal>
                 <div className="invitation-content">
@@ -47,27 +61,11 @@ export default function InvitationMessage({ wedding, guest, sectionRef }) {
                             The invitation
                         </p>
                         <div className="couple-introduction">
-                            <div className="couple-person">
-                                <p className="eyebrow">The bride</p>
-                                <p className="couple-person-name">
-                                    {wedding.bride_full_name}
-                                </p>
-                                <p className="couple-person-parents">
-                                    daughter of {wedding.bride_parents_title}
-                                </p>
-                            </div>
+                            <CouplePerson person={wedding.couple[0]} />
                             <span className="ampersand" aria-hidden="true">
                                 &
                             </span>
-                            <div className="couple-person">
-                                <p className="eyebrow">The groom</p>
-                                <p className="couple-person-name">
-                                    {wedding.groom_full_name}
-                                </p>
-                                <p className="couple-person-parents">
-                                    son of {wedding.groom_parents_title}
-                                </p>
-                            </div>
+                            <CouplePerson person={wedding.couple[1]} />
                         </div>
                     </Reveal>
                     <AnimatedDivider />

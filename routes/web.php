@@ -6,10 +6,11 @@ use App\Http\Controllers\Admin\TableController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\RsvpController;
+use App\Services\InvitationService;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/', fn () => Inertia::render('Invitation/Show', ['guest' => ['name' => 'Our dearest friends & family', 'seats' => 2], 'wedding' => config('wedding'), 'preview' => true]))->name('home');
+Route::get('/', fn (InvitationService $service) => Inertia::render('Invitation/Show', ['guest' => ['name' => 'Our dearest friends & family', 'seats' => 2], 'wedding' => $service->wedding(), 'preview' => true]))->name('home');
 Route::get('/invite/{token}', InvitationController::class)->middleware('throttle:120,1')->name('invitation.show');
 Route::post('/invite/{token}/rsvp', RsvpController::class)->middleware('throttle:10,1')->name('invitation.rsvp');
 Route::middleware('guest')->group(function () {

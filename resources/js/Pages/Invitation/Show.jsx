@@ -216,7 +216,9 @@ export default function Show({
                 data-moving={moving}
                 inert={curtain === "closed"}
             >
-                <Head title={`${wedding.bride} & ${wedding.groom}`} />
+                <Head
+                    title={`${wedding.couple[0].name} & ${wedding.couple[1].name}`}
+                />
                 <motion.div
                     className="depth-backdrop"
                     aria-hidden="true"

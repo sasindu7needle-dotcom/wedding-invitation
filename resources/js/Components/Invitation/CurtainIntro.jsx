@@ -136,7 +136,8 @@ export default function CurtainIntro({ wedding, onOpen, onFinished }) {
                             />
                             <p className="eyebrow">You&rsquo;re Invited</p>
                             <p className="curtain-guest">
-                                {wedding.bride} &amp; {wedding.groom}
+                                {wedding.couple[0].name} &amp;{" "}
+                                {wedding.couple[1].name}
                             </p>
                             <p className="curtain-couple">
                                 Are beginning a beautiful new chapter

@@ -43,9 +43,9 @@ export default function InvitationCover({ wedding, preview }) {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 1.2, delay: 0.15 }}
                         >
-                            {wedding.bride}
+                            {wedding.couple[0].name}
                             <span className="ampersand">&</span>
-                            {wedding.groom}
+                            {wedding.couple[1].name}
                         </motion.h1>
                         {/* <p className="cover-subtitle">
                             joyfully invite you to their wedding

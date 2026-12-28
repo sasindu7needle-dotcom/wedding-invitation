@@ -19,7 +19,8 @@ export default function InvitationFooter({ wedding }) {
                     <em>celebrate with you.</em>
                 </h2>
                 <p className="signature">
-                    With love, {wedding.bride} & {wedding.groom}
+                    With love, {wedding.couple[0].name} &{" "}
+                    {wedding.couple[1].name}
                 </p>
                 <div className="wedding-contacts">
                     <p className="eyebrow">

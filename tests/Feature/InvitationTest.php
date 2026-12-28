@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Invitee;
 use App\Models\User;
 use App\Services\InvitationService;
+use App\Services\WhatsAppMessage;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -229,6 +230,32 @@ class InvitationTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page->component('Invitation/Show')->missing('guest.side'));
     }
 
+    public function test_invitation_names_the_guests_own_side_first(): void
+    {
+        $service = app(InvitationService::class);
+        $links = [
+            'bride' => route('invitation.show', $service->create(['name' => 'Bride Aunt', 'side' => 'bride'])->token),
+            'groom' => route('invitation.show', $service->create(['name' => 'Groom Uncle', 'side' => 'groom'])->token),
+            'no side' => route('invitation.show', $service->create(['name' => 'Old Guest'])->token),
+            'preview' => route('home'),
+        ];
+
+        foreach ($links as $guest => $link) {
+            $order = $guest === 'groom' ? ['groom', 'bride'] : ['bride', 'groom'];
+
+            $this->get($link)->assertOk()
+                ->assertInertia(fn (Assert $page) => $page->component('Invitation/Show')
+                    ->where('wedding.couple.0.role', $order[0])
+                    ->where('wedding.couple.0.name', config("wedding.{$order[0]}"))
+                    ->where('wedding.couple.0.full_name', config("wedding.{$order[0]}_full_name"))
+                    ->where('wedding.couple.0.parents_title', config("wedding.{$order[0]}_parents_title"))
+                    ->where('wedding.couple.1.role', $order[1])
+                    ->has('wedding.contacts', 2)
+                    ->where('wedding.contacts.0.name', config("wedding.{$order[0]}"))
+                    ->where('wedding.contacts.1.name', config("wedding.{$order[1]}")));
+        }
+    }
+
     public function test_admin_seats_moves_and_unseats_a_guest_from_the_seating_plan(): void
     {
         $service = app(InvitationService::class);
@@ -275,6 +302,26 @@ class InvitationTest extends TestCase
         $invitee->update(['phone' => null]);
         $this->get(route('admin.invitees.show', $invitee))
             ->assertInertia(fn (Assert $page) => $page->where('invitee.whatsapp_url', fn (string $url) => str_starts_with($url, 'https://wa.me/?text=')));
+    }
+
+    public function test_whatsapp_message_names_the_guests_own_side_first(): void
+    {
+        $service = app(InvitationService::class);
+        $bride = $service->create(['name' => 'Bride Aunt', 'side' => 'bride']);
+        $groom = $service->create(['name' => 'Groom Uncle', 'side' => 'groom']);
+        $noSide = $service->create(['name' => 'Old Guest']);
+        $brideFirst = config('wedding.bride').' & '.config('wedding.groom');
+        $groomFirst = config('wedding.groom').' & '.config('wedding.bride');
+        $whatsApp = app(WhatsAppMessage::class);
+
+        foreach ([[$bride, $brideFirst], [$groom, $groomFirst], [$noSide, $brideFirst]] as [$invitee, $couple]) {
+            $message = $whatsApp->render($invitee);
+            $this->assertStringContainsString("With great joy, {$couple} invite you", $message);
+            $this->assertStringEndsWith("With love,\n{$couple}", $message);
+        }
+
+        $whatsApp->save('From {couple}: {link}', '94');
+        $this->assertStringStartsWith("From {$groomFirst}: ", $whatsApp->render($groom));
     }
 
     public function test_phone_numbers_are_saved_with_the_country_code_for_whatsapp(): void

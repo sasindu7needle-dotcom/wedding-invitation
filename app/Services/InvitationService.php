@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\GuestSide;
 use App\Models\Invitee;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -27,6 +28,30 @@ class InvitationService
         $invitee->save();
 
         return $invitee;
+    }
+
+    /**
+     * Wedding details for the invitation, with the couple and their contacts ordered so the guest's
+     * own side comes first. Guests without a side see the bride first.
+     *
+     * @return array<string, mixed>
+     */
+    public function wedding(?GuestSide $side = null): array
+    {
+        $wedding = config('wedding');
+
+        $wedding['couple'] = array_map(fn (GuestSide $person) => [
+            'role' => $person->value,
+            'name' => $wedding[$person->value],
+            'full_name' => $wedding[$person->value.'_full_name'],
+            'parents_title' => $wedding[$person->value.'_parents_title'],
+        ], GuestSide::coupleOrder($side));
+        $wedding['contacts'] = collect($wedding['contacts'])
+            ->sortBy(fn (array $contact) => $contact['name'] === $wedding['couple'][0]['name'] ? 0 : 1)
+            ->values()
+            ->all();
+
+        return $wedding;
     }
 
     public function trackVisit(Invitee $invitee, Request $request): void

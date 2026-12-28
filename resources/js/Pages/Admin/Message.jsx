@@ -6,6 +6,7 @@ import WhatsAppIcon from "../../Components/WhatsAppIcon";
 
 const placeholderHints = {
     "{name}": "Guest name",
+    "{couple}": "Couple, guest’s side first",
     "{link}": "Invitation link",
     "{seats}": "Seats reserved",
     "{table}": "Table number",
@@ -24,6 +25,7 @@ export default function Message({
 
     const preview = form.data.template
         .replaceAll("{name}", sample.name)
+        .replaceAll("{couple}", sample.couple)
         .replaceAll("{link}", sample.link)
         .replaceAll("{seats}", String(sample.seats))
         .replaceAll("{table}", String(sample.table));
